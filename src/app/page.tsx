@@ -1,10 +1,22 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import { ClientFormThatBreaks, ClientFormThatWorks } from "./client-form";
 
 export default function Home() {
   return (
     <div className={styles.page}>
       <main className={styles.main}>
+        <ClientFormThatWorks action={async (formValues) => {
+          "use server"
+          console.info(formValues)
+          return { ok: true }
+        }} />
+        <ClientFormThatBreaks action={async (formValues) => {
+          "use server"
+          console.info(formValues)
+          return { ok: true }
+        }} />
+
         <Image
           className={styles.logo}
           src="/next.svg"
@@ -59,6 +71,16 @@ export default function Home() {
           >
             Documentation
           </a>
+          <form action={async (formValues) => {
+            "use server"
+            console.info(formValues)
+
+          }}>
+            <label>Just a test
+              <input name='test' />
+            </label>
+            <button>submit</button>
+          </form>
         </div>
       </main>
     </div>
